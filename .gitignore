@@ -1,0 +1,5 @@
+/atui
+.remember/
+.DS_Store
+# separate project with its own git repository
+/asearch/
