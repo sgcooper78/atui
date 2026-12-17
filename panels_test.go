@@ -166,7 +166,7 @@ func TestTabsSwitchAndKeepState(t *testing.T) {
 	m.Update(tea.WindowSizeMsg{Width: 140, Height: 40})
 	m.openResource(row{id: "i-1", typ: "AWS::EC2::Instance", metrics: metricsFor("AWS::EC2::Volume", "v", "")})
 	tabs := m.top().tabs
-	if want := []string{"Overview", "Run", "Tags", "Volumes", "Security groups", "Network", "Metrics"}; !slices.Equal(tabs.names, want) {
+	if want := []string{"Overview", "Run", "Tags", "Volumes", "Security groups", "Network", "History", "Metrics"}; !slices.Equal(tabs.names, want) {
 		t.Fatal(tabs.names)
 	}
 	if !strings.Contains(m.View(), "4 Volumes") {

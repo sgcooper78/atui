@@ -188,7 +188,7 @@ func TestTypingOnHomeAndSaving(t *testing.T) {
 
 	t.Setenv("HOME", t.TempDir())
 	t.Chdir(t.TempDir())
-	file, err := export("Logs /aws/x", "a\x1b[31mb\n")
+	file, err := export("Logs /aws/x", "txt", "a\x1b[31mb\n")
 	if b, _ := os.ReadFile(file); err != nil || string(b) != "ab\n" {
 		t.Fatalf("export %q %v", b, err)
 	}

@@ -37,7 +37,7 @@ func (m *model) find(text string) tea.Cmd {
 		for _, c := range categories {
 			for _, id := range c.ids {
 				svc, ok := serviceByID(id)
-				if !ok || id == "costs" { // costs money and names no resources
+				if !ok || id == "costs" || id == "health" { // neither names new resources
 					continue
 				}
 				wg.Add(1)

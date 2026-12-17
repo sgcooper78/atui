@@ -74,6 +74,10 @@ func (m *model) openResource(r row) tea.Cmd {
 		s := relatedService(r.typ, v, r.id)
 		t.add(v.name, func(m *model) tea.Cmd { return m.pushList(s) })
 	}
+	if strings.HasPrefix(r.typ, "AWS::") {
+		s := relatedService(r.typ, historyView, r.id)
+		t.add("History", func(m *model) tea.Cmd { return m.pushList(s) })
+	}
 	if r.metrics != nil {
 		t.add("Metrics", func(m *model) tea.Cmd { return m.metricsScreen(r) })
 	}

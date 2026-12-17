@@ -151,6 +151,7 @@ func TestViewRowsAndDrill(t *testing.T) {
 }
 
 func allRelated() (out []view) {
+	out = append(out, historyView)
 	for _, vs := range relatedTabs {
 		out = append(out, vs...)
 	}

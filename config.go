@@ -168,7 +168,7 @@ func signIn(profile string) ([]string, string) {
 }
 
 // export writes on-screen text to a new file in ~/Downloads (or the current directory).
-func export(title, text string) (string, error) {
+func export(title, ext, text string) (string, error) {
 	dir := "."
 	if home, err := os.UserHomeDir(); err == nil {
 		if d := filepath.Join(home, "Downloads"); isDir(d) {
@@ -181,7 +181,7 @@ func export(title, text string) (string, error) {
 		}
 		return '_'
 	}, title)
-	path := filepath.Join(dir, fmt.Sprintf("atui-%.60s-%s.txt", name, time.Now().Format("20060102-150405.000")))
+	path := filepath.Join(dir, fmt.Sprintf("atui-%.60s-%s.%s", name, time.Now().Format("20060102-150405.000"), ext))
 	text = strings.Map(func(r rune) rune {
 		if unicode.IsControl(r) && r != '\n' && r != '\t' {
 			return -1

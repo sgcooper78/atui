@@ -1224,9 +1224,22 @@ func (m *model) command(key string) tea.Cmd {
 		return m.openLogs()
 	case "m":
 		return m.openMetrics()
+	case "y":
+		m.copySelected()
+	case "O":
+		return m.openConsole()
+	case "A":
+		return m.allRegions()
 	case "w":
+		if (s.kind == "list" || s.kind == "panel") && !s.loading && len(s.table.rows) > 0 {
+			if path, err := export(s.title, "csv", toCSV(s.table.cols, m.visible())); err != nil {
+				m.status = "could not save: " + err.Error()
+			} else {
+				m.status = "saved to " + path
+			}
+		}
 		if s.kind == "text" && !s.loading && s.charts == nil && s.text != "" {
-			if path, err := export(s.title, s.text); err != nil {
+			if path, err := export(s.title, "txt", s.text); err != nil {
 				m.status = "could not save: " + err.Error()
 			} else {
 				m.status = "saved to " + path

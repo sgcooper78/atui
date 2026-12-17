@@ -249,6 +249,32 @@ func TestLive(t *testing.T) {
 			break
 		}
 	}
+	call("search labels", func(c context.Context) error {
+		totals, err := searchTotals(c, cfg, `SEARCH('{AWS/Lambda,FunctionName} MetricName="Invocations"', 'Sum', 86400)`)
+		for name := range totals {
+			note("label: %s", name)
+		}
+		return err
+	})
+	call("health", func(c context.Context) error {
+		tbl, err := listHealth(c, cfg)
+		kinds := map[string]int{}
+		for _, r := range tbl.rows {
+			kinds[r.cells[0]]++
+			if r.cells[0] == "Could not check" {
+				note("FAIL health could not check: %s", r.cells[1])
+			}
+		}
+		note("health: %v", kinds)
+		return err
+	})
+	m.stack = m.stack[:1]
+	m.push(&screen{kind: "list", service: "ec2", table: table{cols: []string{"Name"}}})
+	drive("all regions", m.allRegions())
+	for _, r := range m.top().table.rows {
+		note("all regions ec2: %s", r.cells[1])
+	}
+	note("all regions ec2: %d rows", len(m.top().table.rows))
 	if os.Getenv("ATUI_COSTS") != "" {
 		call("costs", func(c context.Context) error {
 			tbl, err := listCosts(c, cfg)

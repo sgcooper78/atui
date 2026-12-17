@@ -31,7 +31,7 @@ var aliases = map[string]string{
 	"kinesis": "AWS::Kinesis::Stream", "firehose": "AWS::KinesisFirehose::DeliveryStream", "acm": "certificates",
 	"layers": "layers", "lightsail": "lightsail", "httpapis": "AWS::ApiGatewayV2::Api", "appsync": "appsync",
 	"ses": "AWS::SES::EmailIdentity", "schedules": "schedules", "codedeploy": "codedeploy",
-	"costs": "costs", "accounts": "accounts", "dashboards": "dashboards", "trails": "trails", "amplify": "amplify",
+	"costs": "costs", "health": "health", "accounts": "accounts", "dashboards": "dashboards", "trails": "trails", "amplify": "amplify",
 }
 
 var verbs = []string{"region", "profile", "range", "home", "types", "find", "login", "help", "quit"}

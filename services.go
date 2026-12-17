@@ -53,6 +53,7 @@ var builtins = []service{
 	{"logs", "CloudWatch log groups", listLogGroups},
 	{"alarms", "CloudWatch alarms", listAlarms},
 	{"costs", "Costs (1¢ a look)", listCosts},
+	{"health", "Health check", listHealth},
 }
 
 // serviceByID resolves a built-in, a view or a CloudFormation type name.
@@ -86,7 +87,7 @@ func serviceByID(id string) (service, bool) {
 func childService(id, rest string) (service, bool) {
 	if rel, ok := strings.CutPrefix(rest, "rel#"); ok {
 		if f := strings.SplitN(rel, "#", 3); len(f) == 3 {
-			for _, v := range relatedTabs[f[0]] {
+			for _, v := range append([]view{historyView}, relatedTabs[f[0]]...) {
 				if v.name == f[1] {
 					s := relatedService(f[0], v, f[2])
 					return s, true

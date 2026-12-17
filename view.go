@@ -66,7 +66,7 @@ var categories = []category{
 	{"Networking", cPurple, []string{"AWS::EC2::VPC", "AWS::EC2::Subnet", "AWS::EC2::SecurityGroup", "eips", "AWS::EC2::NatGateway", "AWS::ElasticLoadBalancingV2::LoadBalancer", "AWS::ElasticLoadBalancingV2::TargetGroup", "AWS::Route53::HostedZone", "AWS::CloudFront::Distribution", "AWS::ApiGateway::RestApi", "AWS::ApiGatewayV2::Api", "appsync"}},
 	{"Messaging & Flow", cBlue, []string{"AWS::SQS::Queue", "AWS::SNS::Topic", "AWS::StepFunctions::StateMachine", "AWS::Events::Rule", "AWS::Kinesis::Stream", "AWS::KinesisFirehose::DeliveryStream", "schedules", "AWS::SES::EmailIdentity"}},
 	{"Security", cRed, []string{"AWS::IAM::Role", "AWS::IAM::User", "AWS::SecretsManager::Secret", "AWS::SSM::Parameter", "AWS::KMS::Key", "AWS::Cognito::UserPool", "certificates", "accounts"}},
-	{"Monitoring", cPink, []string{"logs", "alarms", "dashboards", "trails", "costs"}},
+	{"Monitoring", cPink, []string{"logs", "alarms", "dashboards", "trails", "costs", "health"}},
 	{"Deploy", cCyan, []string{"AWS::CloudFormation::Stack", "AWS::CodePipeline::Pipeline", "AWS::CodeBuild::Project", "codedeploy", "amplify", "types"}},
 }
 
@@ -184,7 +184,7 @@ func (m *model) hints(s *screen) []hint {
 	case "types":
 		h = []hint{{"enter", "open"}, {"f", "favorite"}}
 	case "list":
-		h = []hint{{"enter", "open"}, {"d", "details"}, {"a", "actions"}, {"l", "logs"}, {"m", "metrics"}, {"n", "new"}, {"f", "pin"}, {"o", "sort"}, {"space", "pick"}, {"R", "watch"}}
+		h = []hint{{"enter", "open"}, {"d", "details"}, {"a", "actions"}, {"l", "logs"}, {"m", "metrics"}, {"n", "new"}, {"f", "pin"}, {"o", "sort"}, {"space", "pick"}, {"R", "watch"}, {"A", "all regions"}, {"y", "copy"}, {"O", "console"}, {"w", "csv"}}
 	default:
 		h = []hint{{"↑↓", "scroll"}}
 		if s.item != nil {
@@ -194,7 +194,7 @@ func (m *model) hints(s *screen) []hint {
 			h = append(h, hint{"f", "search AWS"})
 		}
 		if s.kind == "text" && s.charts == nil {
-			h = append(h, hint{"w", "save to file"})
+			h = append(h, hint{"w", "save to file"}, hint{"y", "copy"})
 		}
 		if s.windowed {
 			h = append(h, hint{"[ ]", "time range"})
@@ -962,7 +962,7 @@ func (m *model) popup(s *screen) []string {
 		}{
 			{"Move", []hint{{"↑↓ j k", "up and down"}, {"enter", "open / drill in"}, {"d", "details"}, {"esc", "back"}, {"type", "search (home)"}}},
 			{"Resource", []hint{{"a", "actions menu"}, {"l", "CloudWatch logs"}, {"m", "CloudWatch metrics"}, {"n", "create new"}, {"f", "pin (* on home)"}, {"e x n", "edit/remove/new"}, {"←→ tab", "switch tabs"}}},
-			{"View", []hint{{"/", "filter"}, {"o", "sort by next column"}, {"[ ]", "time range"}, {"r R", "refresh / watch"}, {"w", "save text to file"}, {"space", "pick several"}}},
+			{"View", []hint{{"/", "filter"}, {"o", "sort by next column"}, {"[ ]", "time range"}, {"r R", "refresh / watch"}, {"w", "save text or CSV"}, {"y O", "copy / web console"}, {"A", "all regions"}, {"space", "pick several"}}},
 			{"Session", []hint{{":", "command (below)"}, {"p ^p", "switch profile"}, {"g ^g", "switch region"}, {"s", "sign in"}, {"q ^c", "quit"}}},
 			{"Commands", []hint{{":ec2 :s3", "jump to a service"}, {":find x", "search everything"}, {":region", "us-west-2"}, {":profile", "prod"}, {":range", "3h"}, {":<aws…>", "run the CLI"}}},
 		} {

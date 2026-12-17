@@ -101,6 +101,12 @@ Panels work like this: `enter` opens or runs, `e` edits, `x` removes, `n` adds.
 - **Logs**: `f` searches CloudWatch with a filter pattern; the Insights tab runs
   saved queries.
 - **Costs**: `:costs`, six months by service. AWS charges about 1¢ per look.
+- **Health**: `:health` lists firing alarms, failed stacks, Lambda errors in the
+  last day, dead-letter queues with messages and ECS services short of tasks.
+- **All regions**: `A` on a list shows it across every region; `enter` switches there.
+- **History** tab: who changed a resource (CloudTrail, last 90 days).
+- `O` opens the item in the web console, `y` copies its ID (or the text on
+  screen), `w` saves a list as CSV.
 - `space` picks rows, then `a` acts on all of them. `R` refreshes every 10s.
 
 ## Changing things
